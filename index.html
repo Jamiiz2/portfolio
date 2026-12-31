@@ -7,9 +7,6 @@
 <meta name="description" content="数字媒体技术 · 交互设计与开发 · 个人简历作品集">
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500&display=swap">
 <style>
-/* ============================================================
-   版式：印刷刊物式（纸张 / 墨色 / 朱红 / 细线）
-   ============================================================ */
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{
   --paper:#F4F1E8;
@@ -330,14 +327,14 @@ nav.menu a.active{color:var(--ink)}
 .vgrid figure.tall .ph{aspect-ratio:auto;flex:1;min-height:0;background:var(--paper-3)}
 .vgrid figure.tall img{object-fit:contain}
 
-/* 视觉：平面两张 */.pgrid2{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,1.8vw,22px) clamp(12px,1.8vw,22px);
+/* 视觉 */.pgrid2{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,1.8vw,22px) clamp(12px,1.8vw,22px);
   margin-top:26px;align-items:start}
 .pgrid2 figure{margin:0;cursor:zoom-in;border:1px solid var(--rule);background:var(--paper-2)}
 .pgrid2 img{width:100%;height:auto;display:block;transition:filter .35s}
 .pgrid2 figure:hover img{filter:brightness(1.04)}
 @media(max-width:700px){.pgrid2{grid-template-columns:1fr}}
 
-/* 摄影（三栏等高） */
+/* 摄影 */
 .pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.8vw,22px) clamp(10px,1.6vw,18px);margin-top:26px;align-items:start}
 .pcol{display:flex;flex-direction:column;gap:clamp(12px,1.8vw,22px);min-width:0}
 .pgrid figure{margin:0;cursor:zoom-in}
@@ -466,11 +463,8 @@ body.editing [data-ed]:focus{outline:1px solid var(--red)}
   *{animation-duration:.01ms!important;transition-duration:.01ms!important}
   html{scroll-behavior:auto}
 }
-/* ============================================================
-   v4 · 交互层：自定义光标 / 章节导航 / 首屏视差 / 暗场影像 / 横滑胶片
-   ============================================================ */
 
-/* 点击反馈：按下的地方浮起一枚小朱红方点（取代跟随光标的圆环） */
+
 #cur,#curDot{display:none!important}
 .tap{position:fixed;z-index:950;width:7px;height:7px;background:var(--red);pointer-events:none;
   transform:translate(-50%,-50%);animation:tapOut .62s cubic-bezier(.16,1,.3,1) forwards}
@@ -481,7 +475,6 @@ body.editing [data-ed]:focus{outline:1px solid var(--red)}
 }
 button:active,.live:active,summary:active{transform:scale(.985)}
 
-/* 悬停指示：朱红细线与角标 */
 .row-head{position:relative}
 .row-head::before{content:"";position:absolute;left:0;top:50%;width:2px;height:0;background:var(--red);
   transform:translateY(-50%);transition:height .5s cubic-bezier(.16,1,.3,1)}
@@ -491,7 +484,6 @@ figure::after{content:"↗";position:absolute;right:10px;bottom:8px;font-size:13
   opacity:0;transform:translate(3px,3px);transition:.35s;text-shadow:0 1px 2px rgba(0,0,0,.35)}
 figure:hover::after{opacity:.95;transform:none}
 
-/* 右侧章节导航 */
 #pnav{position:fixed;right:clamp(8px,1.4vw,24px);top:50%;transform:translateY(-50%);z-index:120;
   display:flex;flex-direction:column;gap:15px;align-items:flex-end}
 #pnav a{display:flex;align-items:center;gap:9px;font-size:10.5px;letter-spacing:.16em;
@@ -517,14 +509,12 @@ figure:hover::after{opacity:.95;transform:none}
 .scrollcue i{display:block;width:1px;height:26px;background:var(--red);animation:cue 1.9s ease-in-out infinite}
 @keyframes cue{0%,100%{transform:scaleY(.35);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}}
 
-/* 暗场章节（影像） */
 .sec.dark{background:#16140F;box-shadow:0 0 0 100vmax #16140F;clip-path:inset(0 -100vmax);
   --paper:#16140F;--paper-2:#221F19;--paper-3:#2C2822;
   --ink:#F2ECDF;--ink-2:#D2CABA;--ink-3:#948C7B;
   --rule:rgba(242,236,223,.20);--rule-2:rgba(242,236,223,.09);
   --red:#D96A4E;color:var(--ink);border-top:1px solid rgba(242,236,223,.05)}
 
-/* 影像：横滑胶片 */
 .page > div{min-width:0}
 .vw{display:block;margin-top:30px;min-width:0}
 .vw .stage{max-width:940px;margin:0 auto;border-color:rgba(26,24,17,.14);box-shadow:0 26px 60px -18px rgba(26,24,17,.34)}
@@ -573,14 +563,13 @@ figure:hover::after{opacity:.95;transform:none}
   .stills .wide{aspect-ratio:16/9}
 }
 
-/* 作品行：hover 预览 */
 #peek{position:fixed;z-index:130;width:188px;aspect-ratio:16/10;object-fit:cover;
   border:1px solid var(--rule);pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.9) rotate(-2.5deg);
   transition:opacity .22s,transform .4s cubic-bezier(.16,1,.3,1);box-shadow:0 20px 44px rgba(0,0,0,.22)}
 #peek.on{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(-2.5deg)}
 @media(hover:none),(max-width:900px){#peek{display:none}}
 
-/* ============ v6 · 册页模式（把作品集做成一本可翻的画册） ============ */
+
 #btnMode{display:none}
 @media(min-width:901px){#btnMode{display:inline-flex;align-items:center}}
 
@@ -597,7 +586,7 @@ body.book main{
   padding:clamp(56px,7.4vh,84px) clamp(20px,4.6vw,70px) clamp(20px,3.6vh,40px);
   perspective:2200px;perspective-origin:48% 42%;
 }
-/* 纸堆：当前页下面压着的两张 */
+
 body.book main::before,
 body.book main::after{
   content:"";position:absolute;pointer-events:none;background:#F6F3EA;z-index:0;
@@ -677,9 +666,6 @@ body.book #turnhint{display:block}
   #tabs,#folio,#turnhint{display:none!important}
 }
 
-/* ============================================================
-   v7 · 轻拟物 · 办公桌（活页环 / 工牌 / 便利贴 / 图钉 / 相纸 / 文件夹标签）
-   ============================================================ */
 /* 活页环 */
 body.book main > section.page::before{display:none}
 #spine{position:absolute;left:calc(clamp(20px,4.6vw,70px) - 9px);top:clamp(56px,7.4vh,84px);bottom:clamp(20px,3.6vh,40px);
@@ -791,10 +777,7 @@ body.night .pgrid img{border-color:#EFE9DA}
   background:var(--ink-2);color:var(--paper);border-radius:3px 3px 0 0;font-size:10.5px;letter-spacing:.1em}
 .row.open .row-idx{background:var(--red);color:#FBF6E8}
 
-/* ============================================================
-   v8 · 开场与档案：工牌摆动 / 活页本 / 文件袋 / 档案袋
-   ============================================================ */
-/* 开场：工牌在挂绳上晃几下，落定 */
+
 .badge.intro{animation:badgeIn 3.6s cubic-bezier(.22,.9,.26,1) both}
 @keyframes badgeIn{
   0%{opacity:0;transform:translateY(-64px) rotate(-20deg)}
@@ -825,7 +808,7 @@ body.night .binder .rings i{background:linear-gradient(180deg,#4B4639,#2A2721);b
 .binder .bd-head .bno{font-family:var(--mono);letter-spacing:.06em;text-transform:none}
 .binder .colophon{margin-top:6px;border-top:0;padding-top:0}
 
-/* 便签改成一张待办清单：点一下划掉 */
+/* 便签 */
 .note{margin-top:26px}
 .note .note-h{display:flex;align-items:baseline;gap:10px;margin-bottom:8px}
 .note .note-h b{margin-bottom:0}
@@ -849,7 +832,6 @@ body.night .binder .rings i{background:linear-gradient(180deg,#4B4639,#2A2721);b
 .tsamples .ts-note{margin-left:auto;font-size:10.5px;color:var(--ink-3);letter-spacing:.04em}
 @media(max-width:700px){.tsamples .ts-note{margin-left:0;flex-basis:100%}}
 
-/* 部署说明：原生 details 折叠 */
 .dep{display:inline-block}
 .dep summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:7px;
   font-size:13px;letter-spacing:.06em;color:var(--paper);background:var(--ink);border:1px solid var(--ink);
